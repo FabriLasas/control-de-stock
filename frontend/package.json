@@ -1,0 +1,52 @@
+{
+  "name": "stock-restaurante-frontend",
+  "version": "1.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --host 0.0.0.0",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "sync:android": "ng build --configuration production && npx cap sync android",
+    "sync:ios": "ng build --configuration production && npx cap sync ios",
+    "test:chequeo": "esbuild ../scripts/probar-chequeo.ts --bundle --platform=node --log-level=warning --outfile=../scripts/.probar-chequeo.js && node ../scripts/.probar-chequeo.js",
+    "test:stocks": "esbuild ../scripts/probar-stocks-nube.ts --bundle --platform=node --log-level=warning --outfile=../scripts/.probar-stocks-nube.js && node ../scripts/.probar-stocks-nube.js",
+    "test:errores": "esbuild ../scripts/probar-errores.ts --bundle --platform=node --log-level=warning --outfile=../scripts/.probar-errores.js && node ../scripts/.probar-errores.js"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "^18.2.0",
+    "@angular/cdk": "~18.2.0",
+    "@angular/common": "^18.2.0",
+    "@angular/compiler": "^18.2.0",
+    "@angular/core": "^18.2.0",
+    "@angular/forms": "^18.2.0",
+    "@angular/platform-browser": "^18.2.0",
+    "@angular/platform-browser-dynamic": "^18.2.0",
+    "@angular/router": "^18.2.0",
+    "@capacitor/android": "^8.4.1",
+    "@capacitor/cli": "^8.4.1",
+    "@capacitor/core": "^8.4.1",
+    "@capacitor/filesystem": "^8.1.2",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.4.2",
+    "@capacitor/local-notifications": "^8.2.1",
+    "@capacitor/share": "^8.0.1",
+    "@supabase/supabase-js": "^2.117.3",
+    "@zxing/browser": "^0.1.5",
+    "@zxing/library": "^0.21.3",
+    "@zxing/ngx-scanner": "^18.0.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.6.0",
+    "xlsx": "^0.18.5",
+    "zone.js": "~0.14.10"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^18.2.0",
+    "@angular/cli": "^18.2.0",
+    "@angular/compiler-cli": "^18.2.0",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.4",
+    "typescript": "~5.5.0"
+  }
+}

@@ -1,0 +1,33 @@
+# Dependencias y builds
+node_modules/
+dist/
+.angular/
+*.apk
+*.aab
+
+# Android / iOS generados
+frontend/android/.gradle/
+frontend/android/app/build/
+frontend/android/build/
+frontend/android/local.properties
+frontend/android/app/src/main/assets/public/
+frontend/android/app/src/main/assets/capacitor.config.json
+frontend/android/app/src/main/assets/capacitor.plugins.json
+frontend/ios/App/App/public/
+frontend/ios/App/App/capacitor.config.json
+frontend/ios/App/App/config.xml
+
+# Configuración local (cada uno pone la de su proyecto de Supabase)
+frontend/src/app/core/nube/supabase.config.ts
+.env
+
+# Archivos que arman los scripts
+catalogo_insumos.xlsx
+scripts/.probar-*.js
+
+# Editor / sistema
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

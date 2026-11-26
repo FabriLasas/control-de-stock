@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  height: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3 {
+  font-family: 'Archivo Expanded', sans-serif;
+  font-weight: 800;
+}
+
+/* Transición entre pantallas: la pantalla que entra se anima con
+   element.animate() desde app.component.ts (Web Animations API). Este
+   contenedor solo necesita recortar el desliz y servir de referencia de
+   posición — el resto lo maneja JS directamente sobre el elemento. */
+.pantallas-anim {
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Angular no le pone "display" propio al elemento host de un componente
+   ruteado (ej. <app-dashboard>), así que por defecto es "inline" — y CSS
+   transform no tiene ningún efecto sobre elementos inline (por spec). Por
+   eso el deslizamiento de app.component.ts nunca se veía: el objeto
+   Animation corría igual, pero el navegador lo ignoraba visualmente. */
+.pantallas-anim > router-outlet + * {
+  display: block;
+}
+
+/* Checkbox propio (en vez del check nativo de Android/Chrome) usado en
+   Historial, Alertas y Perfil. */
+.chk-custom {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.375rem;
+  border: 2px solid theme('colors.stone.400');
+  background-color: white;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.dark .chk-custom {
+  border-color: theme('colors.stone.500');
+  background-color: theme('colors.stone.700');
+}
+.chk-custom:checked {
+  background-color: theme('colors.primary.600');
+  border-color: theme('colors.primary.600');
+}
+.chk-custom:checked::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Switch "on/off" propio (pill deslizante), usado en Funciones adicionales. */
+.switch-custom {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 2.75rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background-color: theme('colors.stone.300');
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s;
+}
+.dark .switch-custom {
+  background-color: theme('colors.stone.600');
+}
+.switch-custom:checked {
+  background-color: theme('colors.primary.600');
+}
+.switch-custom::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  background-color: white;
+  transition: transform 0.15s;
+}
+.switch-custom:checked::after {
+  transform: translateX(1.25rem);
+}
+
+/* Select propio (sin la flecha/estilo nativo de Android). */
+.select-custom {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1rem;
+  padding-right: 2rem;
+}

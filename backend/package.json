@@ -1,0 +1,13 @@
+{
+  "name": "control-de-stock-db",
+  "version": "1.0.0",
+  "description": "Esquema de la base (PostgreSQL / Supabase) y sus pruebas",
+  "scripts": {
+    "test:db": "node db/probar_esquema.js",
+    "db:supabase": "node db/generar_supabase.js",
+    "test:supabase": "node db/generar_supabase.js && node db/probar_supabase.js"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.16"
+  }
+}

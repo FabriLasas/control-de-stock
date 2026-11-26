@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Control de Stock</string>
+    <string name="title_activity_main">Control de Stock</string>
+    <string name="package_name">com.restaurante.stock</string>
+    <string name="custom_url_scheme">com.restaurante.stock</string>
+</resources>
