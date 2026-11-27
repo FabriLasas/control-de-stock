@@ -18,7 +18,6 @@ Este repositorio es una copia del proyecto con datos de ejemplo: la empresa, las
 ## Qué hace
 
 - **Conteo guiado:** el encargado elige el tipo de stock y recorre la lista de insumos. Cada uno se carga en paquetes cerrados más unidades sueltas, en gramos o en kilos, según cómo se cuente ese insumo.
-- **Código de barras:** con la cámara se escanea un producto y la app salta directo a ese insumo.
 - **Chequeo antes de finalizar:** avisa si faltan insumos, si una cantidad parece cargada en otra unidad (por ejemplo kilos en vez de gramos) o si es muy distinta a la del último stock.
 - **Funciona sin internet:** los stocks se guardan en el teléfono y se suben solos a la base cuando vuelve la conexión.
 - **Usuarios y roles:** el administrador ve todas las sucursales y cada encargado solo la suya. Los permisos los controla la propia base de datos con reglas RLS.
@@ -32,7 +31,6 @@ Este repositorio es una copia del proyecto con datos de ejemplo: la empresa, las
 - **App:** Angular 18 y TypeScript, con Tailwind CSS
 - **Android:** Capacitor
 - **Base de datos y login:** Supabase (PostgreSQL, Auth, Realtime, Storage y una Edge Function)
-- **Escaneo:** ZXing
 - **Excel:** SheetJS
 - **Pruebas de la base:** PGlite (PostgreSQL en memoria)
 
